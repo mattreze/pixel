@@ -1,0 +1,557 @@
+/* 1. Default Reset and Base Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #0a1128;
+}
+
+/* 2. Floating Header Section */
+
+.nav-links a.active {
+  color: #38bdf8;
+  font-weight: bold;
+}
+
+.logo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.floating-header {
+  width: 90%;
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 10px 24px;
+  background-color: rgba(13, 27, 42, 0.85);
+  backdrop-filter: blur(10px);              
+  border-radius: 50px;                     
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(27, 38, 59, 0.6);
+}
+
+.floating-header .logo {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 0.95rem;
+  transition: opacity 0.2s;
+}
+
+.nav-links a:hover {
+  opacity: 0.8;
+}
+
+.floating-header button,
+.action-btn {
+  background-color: #1d4ed8; 
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+/* 3. Card Styles */
+
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin: 50px auto;
+  height: 200px;
+  width: 400px;
+  text-align: center;
+}
+
+/* 4. Individual Card Elements (1. Info Card) */
+
+.info-card {
+  background-color: rgba(13, 27, 42, 0.85); 
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin: 50px auto;
+  height: 200px;
+  width: 400px;
+  text-align: center;
+  animation: fadeInUp 0.8s ease-out both;
+  color: white;
+
+}
+
+.info-card:nth-of-type(1) { animation-delay: 0.1s; }
+.info-card:nth-of-type(2) { animation-delay: 0.3s; }
+.info-card:nth-of-type(3) { animation-delay: 0.5s; }
+.info-card:nth-of-type(4) { animation-delay: 0.7s; }
+.info-card:nth-of-type(5) { animation-delay: 0.9s; }
+
+
+.info-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.info-card p {
+  font-size: 1rem;
+  color: #e0e0e0;
+  font-family: Comic Sans MS, Comic Sans, cursive;
+  margin: 45px;
+}
+
+.info-card strong {
+  color: #60a5fa;
+}
+
+.info-card h3 {
+  margin-top: 50px;
+  color: #60a5fa;
+  font-family: Comic Sans MS, Comic Sans, cursive;
+}
+
+/* Individual Card Elements (2. Index Card) */
+
+.index-card {
+  background-color: rgba(13, 27, 42, 0.85); 
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  padding: 24px;
+  margin: 50px auto;
+  height: 500px;
+  width: 800px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 15px 50px rgba(30, 58, 138, 0.4);
+  animation: fadeInUp 0.8s ease-out forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: white;
+}
+
+.index-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.index-card h1 {
+  font-family: Comic Sans MS, cursive;
+}
+
+.subtitle {
+  margin: 20px;
+  font-size: 1.2rem;
+  color: #93c5fd;
+}
+
+.description {
+  font-size: 1.2rem;
+  color: white;
+  margin: 30px;
+}
+
+/* Individual Card Elements (3. Q&A Card) */
+
+.qa-section {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 24px;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.qa-card {
+  background-color: #0f172a; 
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.qa-card:nth-child(1) { animation-delay: 0.1s; }
+.qa-card:nth-child(2) { animation-delay: 0.3s; }
+.qa-card:nth-child(3) { animation-delay: 0.5s; }
+.qa-card:nth-child(4) { animation-delay: 0.7s; }
+.qa-card:nth-child(5) { animation-delay: 0.9s; }
+
+.qa-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.question {
+  color: #60a5fa;
+  font-weight: bold;
+  font-size: 1.05rem;
+  padding: 18px 20px;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+}
+
+.answer {
+  padding: 12px 20px 20px 20px;
+  color: #e5e7eb;
+  line-height: 1.6;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: 8px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Individual Card Elements (4. Developers Card) */
+
+.devs-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.devs-title {
+  color: #ffffff;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.devs-grid {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.dev-card {
+  background-color: rgba(13, 27, 42, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 30px 20px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.dev-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(30, 58, 138, 0.5);
+}
+
+.dev-avatar img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid #60a5fa;
+  margin-bottom: 15px;
+  object-fit: cover;
+}
+
+.dev-name {
+  color: #ffffff;
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+}
+
+.dev-role {
+  display: inline-block;
+  color: #38bdf8;
+  font-weight: bold;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+}
+
+.dev-bio {
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Individual Card Elements (5. Expandable Q&A Card) */
+
+input.card-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.expand-card {
+  width: 450px;
+  background-color: rgba(13, 27, 42, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  margin: 30px auto;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.expand-card:has(.card-toggle:checked) {
+  width: 900px;
+}
+
+.card-question-side {
+  min-width: 450px;
+  max-width: 450px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.qa-question-text {
+  color: #60a5fa;
+  font-weight: bold;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.toggle-btn {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 20px;
+  background-color: #1d4ed8;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+  user-select: none;
+}
+
+.toggle-btn:hover {
+  background-color: #2563eb;
+}
+
+.card-answer-side {
+  min-width: 450px;
+  max-width: 450px;
+  padding: 24px;
+  background-color: rgba(15, 23, 42, 0.8);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.1s;
+}
+
+.card-toggle:checked ~ .card-answer-side {
+  opacity: 1;
+}
+
+.answer-content {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  height: 100%;
+}
+
+.answer-text {
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.answer-img {
+  width: 120px;
+  min-width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px dashed #60a5fa;
+  box-sizing: border-box;
+}
+
+.img-placeholder {
+  width: 120px;
+  min-width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  border: 1px dashed #60a5fa;
+  background-color: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* 5. Background Shapes Animation */
+
+.bg-shapes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  top: -60px;
+  opacity: 0.35;
+  animation: fall 3s linear infinite;
+}
+
+.shape.square {
+  width: 16px;
+  height: 16px;
+  background-color: #38bdf8;
+}
+
+.shape.circle {
+  width: 14px;
+  height: 14px;
+  background-color: #c084fc;
+  border-radius: 50%;
+}
+
+.shape.triangle {
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 18px solid #60a5fa;
+}
+
+@keyframes fall {
+  0% {
+    top: -60px;
+    transform: rotate(0deg);
+  }
+  100% {
+    top: 105vh;
+    transform: rotate(360deg);
+  }
+}
+
+/* 6. Tagalog/English Pure CSS Translation Section */
+
+.global-lang-toggle {
+  display: none !important;
+}
+
+.lang-switch-container {
+  position: relative;
+  z-index: 9999;
+  margin: 20px auto;
+  text-align: center;
+  width: max-content;
+}
+
+.lang-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  width: 70px;
+  height: 34px;
+  background-color: #0f172a;
+  border: 1px solid #60a5fa;
+  border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+  padding: 2px;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.lang-label {
+  flex: 1;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #94a3b8;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.lang-label.tl {
+  color: #ffffff;
+}
+
+.lang-switch-btn::before {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 28px;
+  background-color: #1d4ed8;
+  border-radius: 16px;
+  transition: transform 0.3s ease;
+}
+
+/* Visibility Control */
+.text-tl {
+  display: inline;
+}
+
+.text-en {
+  display: none;
+}
+
+/* Checkbox Switch Events */
+.global-lang-toggle:checked ~ * .text-tl {
+  display: none !important;
+}
+
+.global-lang-toggle:checked ~ * .text-en {
+  display: inline !important;
+}
+
+.global-lang-toggle:checked ~ .lang-switch-container .lang-switch-btn::before {
+  transform: translateX(34px);
+}
+
+.global-lang-toggle:checked ~ .lang-switch-container .lang-label.tl {
+  color: #94a3b8;
+}
+
+.global-lang-toggle:checked ~ .lang-switch-container .lang-label.en {
+  color: #ffffff;
+}
